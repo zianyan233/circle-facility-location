@@ -10,7 +10,7 @@ I cite the revised lower-bound argument in version 2 of your paper. My preprint 
 
 Preprint and certificate archive — [Zenodo DOI placeholder]
 
-Source and verification instructions — [GitHub URL placeholder]
+Source and verification instructions — https://github.com/zianyan233/circle-facility-location
 
 Best regards,
 
@@ -28,7 +28,7 @@ The archive includes the sparse dual and an offline verifier that checks each de
 
 Preprint and certificate archive — [Zenodo DOI placeholder]
 
-Source and verification instructions — [GitHub URL placeholder]
+Source and verification instructions — https://github.com/zianyan233/circle-facility-location
 
 Best regards,
 
