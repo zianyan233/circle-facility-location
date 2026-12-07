@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.04in,vmargin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Yuanhongde Wang},
+ pdftitle={An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle},
+ pdfsubject={Computer Science and Game Theory (cs.GT)}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\SC}{\operatorname{SC}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\iid}{i.i.d.}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\title{An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle}
+\author{Yuanhongde Wang\\[-1pt]
+\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 7, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Draw fifteen agents independently with replacement. Starting from a uniform point on the circle, scan clockwise and return the seventh or ninth sampled report with equal probability. This mechanism is strategyproof in expectation and incurs expected total geodesic distance at most \(11/8\) times optimal for every population size. The bound improves the uniform \(3/2\) guarantee of Chan, Lin, and Wang. The proof represents distance by a random semicircle test. Three independent diameters reduce the welfare inequality to positivity of a degree-sixteen polynomial on a five-dimensional simplex, certified in 52 leaves. A nine-sample median has the certified guarantee \(6891/5000\). In the opposite direction, a 122-point dual gives the unrestricted four-agent lower bound \(21784962455/19999999792\). We determine the optimal symmetric random-cut rank laws for four, five, and six agents and give matching rational primal and dual certificates for twelve finite-cycle problems. For two facilities, we verify incentives for Global Pair for three through six agents and determine its exact total-cost ratios for four through six. The unrestricted continuous optima for fixed \(n\ge3\) and the exact worst-case ratios of the two sampled mechanisms remain open.
+\end{abstract}
+
+\section{The continuous problem}
+A population of \(n\) agents has private locations \(x=(x_1,\ldots,x_n)\) on \(\T=\mathbb R/\mathbb Z\), with distance \(d(a,b)=\min_{k\in\mathbb Z}|a-b+k|\). Write
+\[
+ \SC_x(y)=\sum_{i=1}^n d(x_i,y),\qquad \OPT(x)=\min_{y\in\T}\SC_x(y).
+\]
+A mechanism \(M_n\) maps a report profile to a lottery on \(\T\). It is strategyproof (SP) if for every true location \(t\), other reports \(x_{-i}\), and alternative report \(y\),
+\(
+ \E d(t,M_n(t,x_{-i}))\le \E d(t,M_n(y,x_{-i})).
+\)
+There are no payments. A ratio \(\rho\) requires \(\E\SC_x(M_n(x))\le\rho\OPT(x)\) on every profile, including unanimous profiles. Let \(R_n\) be the infimum of the worst-case ratio over all SP mechanisms, and \(R_*=\sup_{n\ge1}R_n\). An agent's cost depends on the realized facility, so all incentive comparisons use the expected distance from the original true location.
+
+Chan, Lin, and Wang proved a uniform \(3/2\) guarantee by mixing random dictatorship with Proportional Circle Distance (PCD), deleting one random report in the even case \cite{clw2}. The \(3/2\) bound of their mixture is asymptotically tight. Their analysis follows work on PCD for three agents \cite{meir}, the odd-population mixture \cite{rd25}, and the exact five-agent PCD ratio \(7-4\sqrt2\) \cite{farjoun}. Sampling a fixed committee for a median has antecedents on the line \cite{sampling}. Here a random cut on the circle and a symmetric choice of two ranks allow a constant-size committee to serve every population.
+
+\begin{theorem}[Uniform bounds]\label{thm:main}
+For every \(n\ge1\), the fifteen-sample symmetric rank-\((7,9)\) rule is SP and has ratio at most \(11/8\). The uniform-cut median of nine independent samples is SP and has ratio at most \(6891/5000\). In particular,
+\[
+ \frac{21784962455}{19999999792}\ \le\ R_*\ \le\ \frac{11}{8}\ <\ \frac32 .
+\]
+\end{theorem}
+Sections~\ref{sec:sp} and~\ref{sec:bern} prove the upper bounds. The lower bound comes from four agents in Section~\ref{sec:cycles}. Table~\ref{tab:cont} gives fixed-population context. For one agent truth achieves the optimum. For two agents a reported endpoint realizes the inter-agent distance, the lower bound from the triangle inequality.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cll}
+\toprule
+Population & Lower bound on \(R_n\) & Upper bound on \(R_n\)\\
+\midrule
+\(1,2\)& \(1\)& \(1\)\\
+\(3\)& \(10591173691/10^{10}\)& \(110747/100000\) \cite{rd26}\\
+\(4\)& \(21784962455/19999999792\)& \(5/4\)\\
+\(5\)& \(21277433/20185849\)& \(r_5 \simeq 1.24583432\)\\
+\(6\)& \(9725180985/9153198604\)& \(11/2-3\sqrt2\)\\
+\bottomrule
+\end{tabular}
+\caption{Certified bounds for the unrestricted continuous one-facility problem. Both three-agent endpoints are due to Rogowski and Dziubiński. The last three upper endpoints are exact within the rank family of Section~\ref{sec:fixed}.}
+\label{tab:cont}
+\end{table}
+
+\section{Incentives under a uniform cut}\label{sec:sp}
+Given \(s\) slots, choose a cut independently and uniformly by arclength. Sort the slots clockwise from the cut and return rank \(j\) with probability \(w_j\), where \(\sum_j w_j=1\), \(w_j\ge0\), and \(w_j=w_{s+1-j}\). Count repeated reports separately. If a cut coincides with a report, any consistent convention suffices. In the sampled version, each slot first draws an agent independently and uniformly with replacement.
+
+\begin{lemma}\label{lem:incentives}
+Every such symmetric rank rule is SP. Filling slots by independent sampling preserves SP, including when one agent fills several slots.
+\end{lemma}
+\begin{proof}
+Index the reports cyclically and let \(g_i\) be the clockwise gap from \(x_i\) to \(x_{i+1}\), with \(\sum_i g_i=1\). The probability of selecting slot \(i\) is \(p_i=\sum_j w_j g_{i-j}\). On an open order cell, changing \(x_i\) clockwise at unit speed increases \(g_{i-1}\) and decreases \(g_i\). For a true type \(t\), differentiating expected cost gives
+\begin{equation}
+ p_i\,\partial_{x_i}d(t,x_i)
+ +\sum_{j=1}^s w_j\bigl(d(t,x_{i+j-1})-d(t,x_{i+j})\bigr).
+ \label{eq:derivative}
+\end{equation}
+The absolute value of the sum is at most \(\sum_j w_jg_{i+j-1}=p_i\). The inequality uses the triangle inequality on each gap, and the equality pairs \(j\) with \(s+1-j\). Follow either shortest arc from \(t\) to the lie. In the direction of motion the first term contributes \(+p_i\), and the other term is bounded below by \(-p_i\). At a collision the vanishing gap has probability zero and the colliding selectors have the same location. Hence expected cost is continuous there. Distance breakpoints also preserve continuity. Integrating over the finitely many smooth pieces proves the slot inequality. The case \(s=1\) follows directly.
+
+Condition now on the sampled indices. Change the slots controlled by the deviator one at a time from \(t\) to the lie. Each comparison holds the other slots fixed and evaluates distance from \(t\). Summing the comparisons and averaging over the indices proves the assertion.
+\end{proof}
+
+The gap formula gives an explicit piecewise-linear attribution in the sense of \cite{rd26}. For the fifteen-slot rule one can also draw a rank directly in the full population. If \(Z_u\sim\mathrm{Bin}(15,u)\), set
+\[
+ F(u)=\tfrac12\bigl(\Pr[Z_u\ge7]+\Pr[Z_u\ge9]\bigr),\qquad
+ w_j^{(n)}=F(j/n)-F((j-1)/n).
+\]
+A prefix of \(j\) reports after the cut has \(Z_{j/n}\) representatives in the committee. This proves the formula under any fixed tie order. Complementing successes gives \(F(1-u)=1-F(u)\), hence symmetric weights. Indeed
+\[
+ F'(u)=\tfrac{45045}{2}u^6(1-u)^6\bigl(u^2+(1-u)^2\bigr).
+\]
+The weights are nonnegative and telescope to one. Although a fixed cut gives an ordering with two ends, the incentive argument uses its average over all cuts.
+
+\section{Uniform bounds from semicircle tests}\label{sec:bern}
+Rotate a comparator to \(o=0\). For \(t\) uniform on \([0,1/2)\) put \(I_t=(t,t+1/2)\), the semicircle excluding \(o\). A diameter separates two points precisely when one of its endpoints lies on the shorter connecting arc, apart from events of measure zero. Consequently
+\begin{equation}
+ \Pr_t[\ind_{I_t}(x)\ne\ind_{I_t}(y)]=2d(x,y).
+ \label{eq:cutmetric}
+\end{equation}
+Use one diameter to measure the cost to an independent evaluator drawn from the reports, and use an independent diameter with a fair choice of endpoint to generate the mechanism's cut. Multiplication by \(n/2\) converts the mismatch probability to expected total distance. The comparator's mismatch occurs precisely when the evaluator belongs to the test semicircle.
+
+\subsection{Three diameters and six categories}
+Draw three independent diameters. Averaging the experiment over their six ordered pairs of distinct indices leaves its expectation unchanged. Sort their coordinates as \(t_1<t_2<t_3\). The sum over ordered pairs is invariant under sorting, and each report has one of six membership vectors. Figure~\ref{fig:cuts} gives the order along the circle. This restriction allows one common vector of six probabilities to account for all six experiments.
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,47)
+\put(5,22){\line(1,0){350}}
+\multiput(5,18)(175,0){3}{\line(0,1){8}}
+\multiput(35,17)(175,0){2}{\line(0,1){10}}
+\multiput(87,17)(175,0){2}{\line(0,1){10}}
+\multiput(140,17)(175,0){2}{\line(0,1){10}}
+\put(5,8){\makebox(0,0){\small \(0\)}}\put(355,8){\makebox(0,0){\small \(1\)}}
+\put(35,8){\makebox(0,0){\small \(t_1\)}}\put(87,8){\makebox(0,0){\small \(t_2\)}}\put(140,8){\makebox(0,0){\small \(t_3\)}}
+\put(210,8){\makebox(0,0){\small \(t_1+\frac12\)}}\put(262,8){\makebox(0,0){\small \(t_2+\frac12\)}}\put(315,8){\makebox(0,0){\small \(t_3+\frac12\)}}
+\put(19,36){\makebox(0,0){\small 000}}\put(61,36){\makebox(0,0){\small 100}}\put(113,36){\makebox(0,0){\small 110}}\put(175,36){\makebox(0,0){\small 111}}
+\put(236,36){\makebox(0,0){\small 011}}\put(289,36){\makebox(0,0){\small 001}}\put(336,36){\makebox(0,0){\small 000}}
+\end{picture}
+\caption{Unwrapping the circle at the comparator. Each bit turns on at its diameter's first endpoint and off half a turn later. The two intervals marked \(000\) form one category.}
+\label{fig:cuts}
+\end{figure}
+
+Condition on the three diameters. In the verifier's order \(000,001,011,111,110,100\), let \(p\) be the category frequencies of the population. A \(k\)-slot committee and its evaluator make \(D=k+1\) independent draws from \(p\). Given counts \(\alpha\in\mathbb N^6\), \(|\alpha|=D\), each of the \(D\) draws is equally likely to be the evaluator. For an ordered pair \(I,J\), group these draws by their two bits in the order \(00,10,11,01\), and call the multiplicities \(v_0,\ldots,v_3\). If the evaluator has category \(h\), the committee has counts \(u_m=v_m-\ind_{m=h}\).
+
+\begin{lemma}\label{lem:blocks}
+For the equally likely ranks \(\ell,D-\ell\) define \(H(q)=\ind_{q\ge\ell}+\ind_{q\ge D-\ell}\). Conditional on the counts and evaluator, the chance of returning a point of \(I\), averaged over the endpoint of \(J\), is \(Y/4\), where
+\[
+ Y=2-H(u_0)+H(u_1)+H(u_2)-H(u_3).
+\]
+\end{lemma}
+\begin{proof}
+From one endpoint, the two blocks in \(I\) form the middle of the ordered list. The probability of missing them is the sum of the prefix and suffix probabilities, \(H(u_0)/2+H(u_3)/2\). From the other endpoint, the blocks in \(I\) appear at the two ends, so their selection probability is \(H(u_1)/2+H(u_2)/2\). A reversal leaves the prefix and suffix calculations valid by rank symmetry. Averaging gives the stated formula, also when the two ranks coincide.
+\end{proof}
+
+For each ordered pair add \(4(v_1+v_2)\) to a comparator count \(B_\alpha\). For each \(h\) of positive multiplicity add \(v_hY\) to \(N_\alpha\) if \(h=0,3\), and \(v_h(4-Y)\) otherwise, recomputing \(Y\) after removing the evaluator. Initialize both counts to zero and sum over all six pairs. Dividing by \(24D\) gives the respective conditional mismatch probabilities. Thus an upper factor \(a/b\) follows if for every \(p\) in the probability simplex,
+\begin{equation}
+ \sum_{|\alpha|=D}\binom{D}{\alpha}p^\alpha c_\alpha\ \ge 0,
+ \qquad c_\alpha=aB_\alpha-bN_\alpha .
+ \label{eq:bern}
+\end{equation}
+
+\subsection{A finite positivity certificate}
+The multinomial weights in \eqref{eq:bern} are the simplex Bernstein basis. If all coefficients are nonnegative, the inequality holds even on the boundary. Otherwise bisect an edge between vertices \(i,j\). For the child obtained by replacing \(i\) with the midpoint, the new coefficient at \(\alpha\), scaled by \(2^D\), is
+\begin{equation}
+ 2^{D-\alpha_i}\sum_{q=0}^{\alpha_i}\binom{\alpha_i}{q}
+           c_{\alpha-q e_i+q e_j}.
+ \label{eq:subdivide}
+\end{equation}
+Indeed the symmetric \(D\)-linear form with value \(c_\alpha\) at the corresponding tuple of vertices evaluates to \eqref{eq:bern} on its diagonal. Substitute the midpoint in the \(\alpha_i\) arguments and expand. Exchanging \(i,j\) gives the other child. The two children cover the parent and the scale factor is positive.
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:blocks} with \((D,\ell)=(16,7),(10,5)\). Table~\ref{tab:bern} records the exact nonnegativity checks obtained by iterating \eqref{eq:subdivide}. For reproducibility, take the lexicographically first multi-index \(\alpha\) of minimum coefficient. Among pairs \(i<j\) in its support maximize
+\[
+ \alpha_i\alpha_j\bigl(c_{\alpha+e_i-e_j}+c_{\alpha-e_i+e_j}-2c_\alpha\bigr),
+\]
+breaking ties lexicographically. Recurse on both children whenever the minimum is negative. The Python integer and GMP implementations regenerate and check every leaf. Averaging \eqref{eq:bern} over the diameters yields the comparison with any fixed \(o\). Choose an optimal \(o\) and invoke Lemma~\ref{lem:incentives}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rccrrr}
+\toprule
+Slots & Ranks & \(a/b\) & Coefficients per leaf & Leaves & Max.\ depth\\
+\midrule
+15 & \(7,9\) & \(11/8\) & 20,349 & 52 & 14\\
+9 & \(5,5\) & \(6891/5000\) & 3,003 & 151 & 21\\
+\bottomrule
+\end{tabular}
+\caption{Complete integer Bernstein certificates on the six-category simplex.}
+\label{tab:bern}
+\end{table}
+
+\subsection{A second certificate for sampled PCD}
+The median of nine after a uniform cut implements PCD on those nine slots because the probability of selecting a slot equals the length of its opposite gap. There is an independent certificate using degree elevation. Draw \(90\) virtual reports independently from the empirical distribution, then select the evaluator and nine committee slots uniformly without replacement among the virtual indices. Their unconditional reports have the original joint law.
+
+Write \(D_0=\binom{89}{9}\) and \(H_0(r)=\sum_{j=5}^9\binom rj\binom{89-r}{9-j}\), taking impossible binomials as zero. After removing an evaluator in the four-category calculation, let the remaining group sizes be \(a,b,c,d\). Counting committees with a majority in each end block gives the numerator \(D_0-H_0(a)+H_0(b)+H_0(c)-H_0(d)\) over denominator \(2D_0\) for membership in \(I\). Weight the resulting mismatches by the evaluator multiplicities and sum over the ordered pairs. The integer comparison on all \(\binom{95}{5}=57{,}940{,}519\) six-tuples yields
+\[
+ \E\SC_x(M_n(x))\ \le\ \frac{887432267657}{635627275767}\,\OPT(x)
+ \ <\ \frac75\,\OPT(x) \qquad (\OPT(x)>0).
+\]
+At zero comparator cost both costs vanish. The largest conditional coefficient ratio occurs at counts \((39,0,25,0,0,26)\). These counts describe a conditioned virtual sample. Tightness for an actual profile would require control of the averaging over samples and diameters.
+
+\section{Optimal symmetric ranks at fixed population}\label{sec:fixed}
+Here all \(n\) reports enter the ranking, and the distribution on ranks is fixed before observing the profile. This is a family of continuous SP mechanisms by Lemma~\ref{lem:incentives}.
+
+\begin{theorem}\label{thm:ranks}
+The minimum worst-case ratios within the symmetric random-cut rank family are \(5/4\), \(r_5\), and \(11/2-3\sqrt2\) at \(n=4,5,6\), respectively. The central pair with equal weights is optimal in each even case. For five agents an optimal distribution is
+\[
+ (0,(1-t)/2,t,(1-t)/2,0),\qquad
+ r_5=\frac{-27t^3+133t^2-185t+63}{64t^2-128t+48},
+\]
+where \(t\in(0.443877961713406,0.443877961713409)\) solves
+\[
+ 9945t^5-27189t^4+23786t^3-9050t^2+1613t-129=0 .
+\]
+The ratio \(r_5\) has algebraic degree five.
+\end{theorem}
+
+\subsection{A quadratic inequality on each order cell}
+A social-cost minimizer can always be chosen at a report. The slope of sum distance is constant between reports and antipodes. An upward jump requires a report. A flat minimum can be followed to an upward jump unless the cost is constant, in which case any report suffices. Rotate a comparator report to zero and sort the other \(n-1\) reports by their coordinates modulo \(1/2\). By anonymity there are \(2^{n-1}\) possible cells, one half-circle choice per report. Let \(z_i\) be twice the lengths of the \(n\) gaps in \([0,1/2]\) cut out by those coordinates, including the two end gaps. Every point \(z\) of the simplex is realizable, including zero gaps.
+
+For a measuring diameter in gap \(i\) let \(S_i\) contain the reports in its semicircle and \(p_i=|S_i|\). For a starting diameter in gap \(j\), put \(c=|S_i\cap S_j|\), \(b=p_i-c\), \(d=p_j-c\), and \(a=n-b-c-d\). Let \(H\) now be the cumulative rank distribution on the full list. The same middle-block calculation as in Lemma~\ref{lem:blocks} gives
+\[
+ P_{ij}=\tfrac12[1-H(a)-H(d)+H(b)+H(c)],\qquad
+ M_{ij}=p_i+(n-2p_i)P_{ij}.
+\]
+Here \(M_{ij}\) counts expected mismatches summed over all evaluators. The two independent diameters give numerator \(z^TMz\) and comparator \(p^Tz\). Hence a target \(\rho\) holds throughout the cell if and only if the symmetric matrix
+\begin{equation}
+ Q_{ij}=\tfrac12[\rho(p_i+p_j)-M_{ij}-M_{ji}]
+ \label{eq:quadratic}
+\end{equation}
+is copositive, meaning \(z^TQz\ge0\) for every \(z\ge0\). The equivalence follows by homogeneity after normalizing \(\sum z_i=1\). Requiring the test for each comparator report is equivalent to testing an optimal one.
+
+\begin{lemma}\label{lem:support}
+A real symmetric matrix \(Q\) fails copositivity if and only if some invertible principal submatrix \(Q_S\) has a strictly positive solution of \(Q_S y=-\mathbf1\).
+\end{lemma}
+\begin{proof}
+Normalize a negative vector to the simplex and take a global minimizer \(z\) with smallest support \(S\). Stationarity on that face gives \(Q_Sz=\gamma\mathbf1\), with \(\gamma=z^TQ_Sz<0\). If \(Q_Sv=0\) for \(v\ne0\), multiplication by \(z^T\) gives \(\mathbf1^Tv=0\). Move along \(v\) to the boundary of the face. The sum and quadratic value stay constant, contradicting minimality of the support. Thus \(y=z/(-\gamma)>0\) is the required solution. Conversely such a \(y\) has \(y^TQ_Sy=-\sum_i y_i<0\).
+\end{proof}
+
+This test uses exact elimination or signs of determinants in Cramer's rule. A nonnegative row precludes a positive solution on its support. For rational rank weights the slope of \(Q\) in \(\rho\) has rank at most two, since it is proportional to \(p\mathbf1^T+\mathbf1p^T\). Principal minors and the determinants formed by replacing a column by \(-\mathbf1\) consequently have degree at most two in \(\rho\). Their values at \(-1,0,1\) suffice for evaluation in a quadratic field.
+
+\subsection{Matching lower witnesses}
+For clarity, the certificate numbers cells by the lexicographic order of their bit vectors, starting at zero. For sorted report \(k\), the membership bit before its folded coordinate is \(1-b_k\), and after it is \(b_k\). Gaps are also numbered from zero. On any fixed profile the cost is linear in the law on ranks. Thus a witness against each of the symmetric rank pairs (and the central atom for odd \(n\)) gives a lower bound on the entire family.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ranks}]
+For \(n=4\), exact elimination in \eqref{eq:quadratic} accepts all eight cells for the central pair at \(5/4\). There is also a short square certificate for these cells. Take \(v=e_1-e_3\) in cells 1 and 2, \(v=e_0-e_2\) in cells 3 and 5, and \(v=0\) elsewhere. Directly from the counts above, every entry of \(8Q-2vv^T\) is nonnegative. The residual matrix is entrywise nonnegative, and the subtracted term contributes \(2(v^Tz)^2\). Lean checks all 128 integer entries and this implication. On \((0,0,1/4,3/4)\), the optimum at zero is \(1/2\), and either other report costs \(1\). The two other reports receive aggregate mass \(1/4\) for the central pair and \(3/4\) for the outer pair. The two ratios are \(5/4\) and \(7/4\), giving the lower bound for every mixture.
+
+For \(n=5\), opposite signs of the defining polynomial at the endpoints and an interval enclosure of its derivative isolate \(t\). The denominator in \(r_5\) is strictly positive there. On all 16 cells the checker constructs \(Q\) at the proposed weights and ratio. For each of the 31 nonempty supports it applies Lemma~\ref{lem:support}, multiplying by positive common denominators throughout. Polynomial signs are decided by reducing modulo the defining quintic with a positive pseudo-division multiplier, then isolating the sign of the remainder by rational interval arithmetic. The result is copositive on every cell.
+
+In cell 1 on support \(S=(1,2,4)\), the determinant vanishes. A column of \(\operatorname{adj}(Q_S)\) has three entries of the same strict sign. Choose its sign and normalize to obtain \(z>0\) on \(S\). Since \(p^Tz>0\), this is a genuine profile for a ratio test. At this \(z\), exact substitution in \eqref{eq:quadratic} gives zero slack for the second pair and central atom and strictly negative slack for the outer pair. The lower bound follows for every symmetric distribution, since optimal cost is at most the comparator's cost. Substitution also gives
+\[
+\begin{split}
+ 0={}&439969-1229139r_5+1269226r_5^2-576918r_5^3\\
+    &\hspace{24mm}+102481r_5^4-3315r_5^5 .
+\end{split}
+\]
+Reduction modulo 19 preserves degree. Trial division by the 19 monic linear and 361 monic quadratic polynomials over \(\mathbb F_{19}\) gives nonzero remainders throughout. This proves irreducibility, and \(1.24583431<r_5<1.24583433\). The simpler integer weights \((0,5,8,5,0)\), normalized by 18, give the slightly larger tight value \((532-7\sqrt{781})/270<623/500\). The copositivity test again accepts all cells, and the adjugate gives equality on the same support.
+
+For \(n=6\), testing the 32 cells at \(\rho=11/2-3\sqrt2\) accepts the central pair. Set \(z_2=\sqrt2-1\), \(z_5=2-\sqrt2\) in cell 1, with other gaps zero. The ratios to the comparator from the outside pair inwards are
+\[
+ (9\sqrt2-9)/2,\qquad 2-\sqrt2/2,\qquad 11/2-3\sqrt2.
+\]
+The last is smallest. Every mixture thus incurs at least the stated ratio. In particular the central rule also satisfies the convenient rational bound \(503/400\).
+\end{proof}
+
+\section{Unrestricted lower bounds and exact finite optima}\label{sec:cycles}
+On \(C_m=\mathbb Z/m\mathbb Z\), use hop distance and allow a facility at every vertex. For a multiset \(P\) of reports let \(c_P(j)=\sum_{x\in P}d(x,j)\), \(o_P=\min_j c_P(j)\). A lottery at \(P\) has masses \(p_{Pj}\ge0\) summing to one. Minimize \(\rho\) subject to
+\begin{align}
+ \sum_j c_P(j)p_{Pj} &\le \rho o_P ,\nonumber\\
+ \sum_j d(x,j)\bigl(p_{Pj}-p_{Qj}\bigr)&\le0,
+ \quad Q=P-\{x\}+\{z\},\quad x\in P,\quad z\in C_m .
+ \label{eq:lp}
+\end{align}
+Random relabeling of the agents, followed by a random dihedral isometry and inversion of that isometry on the output, preserves incentive and welfare inequalities. Hence an unrestricted optimum equals the optimum on multiset orbit representatives, with masses constant on stabilizer orbits. Stabilizers include every isometry fixing the multiset.
+
+\begin{lemma}[Cost-preserving grid reduction {\cite{rd26}}]\label{lem:transfer}
+For even \(m\), the optimum of \eqref{eq:lp} lower-bounds \(R_n\).
+\end{lemma}
+\begin{proof}
+Restrict the reports of a continuous mechanism to the uniform \(m\)-grid. The distance from each grid site is affine within every grid edge, since both the site and its antipode are vertices. Replace each continuous facility on an edge by a lottery on its endpoints with barycentric weights. This preserves the expected cost of every grid type for every submitted profile. In particular it preserves both sides of every deviation. On a grid profile total distance also has its minimum at a grid vertex by this same affinity. Rescaling all distances to hop units gives \eqref{eq:lp}.
+\end{proof}
+
+The fixed grid in this argument matters. Version 1 of Chan, Lin, and Wang used a reduction to the current reports and their antipodes in a proposed \(11/10\) lower bound \cite{clw1}. Rogowski and Dziubiński identify the failure of incentive preservation in that redistribution \cite[Appendix N]{rd26}. For example, start with the constant facility at zero and profile \((1/2,1/4,1/4)\). Rounding leaves the facility at zero, at cost \(1/2\) to the first agent. After this agent reports \(1/4\), the new endpoints are \(1/4,3/4\). Rounding zero between them costs the original type \(1/4\). Version 2 replaces this argument with a certificate giving \(108818734234255/99999999999758\) \cite[Section 4]{clw2}.
+
+\subsection{A dual bound that can be checked without a solver}
+Give welfare rows weights \(a_P\ge0\) and directed deviations weights \(b_e\ge0\). Let \(G_P(j)\) be the combined coefficient of \(p_{Pj}\) in the weighted left sides. A move leaving \(P\) contributes \(+b_e d(x,j)\) and contributes \(-b_e d(h_e x,j)\) at its destination representative, where \(h_e\) maps the modified profile to that representative. The welfare contribution is \(a_Pc_P(j)\). With \(\mathcal B_P\) the stabilizer orbits of sites at \(P\), write
+\begin{equation}
+ \omega=\sum_P a_P o_P,\qquad
+ L=\frac1\omega\sum_P\min_{B\in\mathcal B_P}
+                   \frac{1}{|B|}\sum_{j\in B}G_P(j).
+ \label{eq:dual}
+\end{equation}
+For \(\omega>0\), every feasible \(\rho\) is at least \(L\). Indeed the weighted left side is at most \(\rho\omega\) by feasibility. At each \(P\) its contribution is a convex combination of the indicated block averages. Rows and profile orbits absent from a sparse dual may be given zero weight.
+
+\begin{theorem}\label{thm:finite}
+The unrestricted one-facility optima on the twelve finite domains are the entries of Table~\ref{tab:cycles}. On the continuous circle,
+\[
+ R_4\ge \frac{21784962455}{19999999792}
+ > L_4=\frac{108915743224029465417038484545972587}{10^{35}} .
+\]
+The new bound is approximately \(1.08924813\), compared with the earlier \(L_4\) of Rogowski and Dziubiński at approximately \(1.08915743\) \cite{rd26,rddata}.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Report and outcome grid & \(n=4\) & \(n=5\) & \(n=6\)\\
+\midrule
+\(C_8\) & \(1\)& \(1\)& \(1\)\\
+\(C_{12}\)& \(21/20\)& \(27/26\)& \(47/45\)\\
+\(C_{16}\)& \(53/50\)& \(24553/23473\)& \(12211/11602\)\\
+\(C_{24}\)& \(20621/19200\)& \(21277433/20185849\)& \(9725180985/9153198604\)\\
+\bottomrule
+\end{tabular}
+\caption{Unrestricted finite optima. Each entry has a feasible rational lottery on all profiles and a dual attaining exactly the same fraction.}
+\label{tab:cycles}
+\end{table}
+
+\begin{proof}
+For each domain, the compressed primal lists the per-site integer weight on every stabilizer block at every profile representative. Divide by the sum of the weights over sites at that representative. The verifier reconstructs the profile action, checks all directed deviations, including those creating or breaking ties, and computes the largest welfare ratio. At zero optimum it checks zero cost directly. It independently verifies the welfare and incentive row weights in \eqref{eq:dual}, their membership in \eqref{eq:lp}, and exact equality of endpoints. For \(C_{24},n=6\) the full symmetry-reduced search formulation with auxiliary expected costs has 359,380 columns and 1,272,173 rows. Verification only needs the original inequalities.
+
+For \(C_{122}\) the dual search used perturbations of scaled profiles from the 120-cycle certificate of \cite{rd26,rddata}. The resulting certificate has 631 distinct profile orbits, 139 nonzero welfare rows, and 934 directed incentive rows. The verifier checks the specified replacement and isometry for each move, evaluates coefficients at all 122 sites, and averages over each stabilizer. Equation~\eqref{eq:dual} gives the displayed lower endpoint exactly. Lemma~\ref{lem:transfer} transfers it to \(R_4\), and the comparison to \(L_4\) is rational cross multiplication. This also proves the remaining assertion of Theorem~\ref{thm:main}.
+\end{proof}
+
+In fact \(R_{kn}\ge R_n\) for every positive integer \(k\). Simulate a \(kn\)-agent mechanism by submitting \(k\) copies per original agent. When one agent deviates, change the copies one at a time as in Lemma~\ref{lem:incentives}. Replication multiplies both total costs by \(k\). Thus the four-agent lower bound also holds at every multiple of four. Finite-grid upper endpoints certify a mechanism only on the indicated grid.
+
+\section{Two facilities and Global Pair}\label{sec:pair}
+With two facilities an agent pays the distance to the nearer one. Global Pair draws an unordered pair of agent indices with probability proportional to the distance between their reports and opens at both reports. At unanimity both facilities open at the common location. Ma and Peng proved incentive compatibility on Ptolemaic spaces \cite{mapeng}. Chan, Lin, and Wang also study this lottery under the name Pairwise-Distance \cite{clwpair}. Four equally spaced circle sites violate Ptolemy's inequality. In quarter-turn units the diagonal product is \(4\), and the sum of the two opposite-side products is \(2\). We therefore check incentives directly in the geodesic metric.
+
+\begin{theorem}\label{thm:pair}
+Global Pair on the continuous geodesic circle is SP for \(n=3,4,5,6\). Its exact worst-case expected total-cost ratios for \(n=4,5,6\) are \(2,9/4,12/5\), respectively.
+\end{theorem}
+
+\subsection{A global test of each unilateral deviation}
+Place the true type at zero, let \(y\) be the misreport, and denote other reports by \(z_i\). Set \(u_i=d(0,z_i)\), \(u'_i=d(y,z_i)\), \(r=d(0,y)\) and \(d_{ij}=d(z_i,z_j)\). Following the cost expansion in \cite{mapeng}, write
+\[
+ W=\sum_{i<j}d_{ij},\quad S=\sum_i u_i,\quad S'=\sum_i u_i',\qquad
+ A=\sum_{i<j}d_{ij}\min(u_i,u_j),\quad B=\sum_i u'_i\min(r,u_i).
+\]
+The truthful cost is \(A/(W+S)\), and the cost after the deviation is \((A+B)/(W+S')\). Thus for positive denominators it suffices to prove
+\begin{equation}
+ B(W+S)-A(S'-S)\ge0. \label{eq:pairsp}
+\end{equation}
+A truthful unanimous profile costs zero. If the lie produces unanimity away from truth, all other reports coincide there, and the truthful outcome includes the true report with probability one.
+
+Rescale the circumference to four. Represent each of the \(n\) points (the lie and the other reports) by a sign and a radius \(u=t\) or \(2-t\) with \(0\le t\le1\). Sort their \(t\)'s, recording the lie's index. On each such simplex all the distances and all the minima in \(A,B\) are affine. For equal signs, take absolute radius differences. For opposite signs, choose the smaller of the sum of radii and its complement in four. The types decide on which side of two the sum lies, except for mixed types where the sorted \(t\)'s decide. The order of radii likewise decides the minima relative to truth.
+
+At the \(n+1\) vertices the sorted \(t\)-vector consists of zeros followed by ones. Each affine factor in \eqref{eq:pairsp} is its barycentric interpolation from these integer vertices. Multiply the three interpolants and symmetrize their coefficients over permutations of the three indices. Six times each resulting coefficient is an integer. The verifier checks that every coefficient is nonnegative. Reflection fixes the lie's sign, leaving \(n4^n/2\) cells. At the four populations these counts are \(96,512,2560,12288\), and every cell passes at the first test. Nonnegativity extends to all boundaries because the barycentric monomials are nonnegative. This proves the incentive assertion of Theorem~\ref{thm:pair}.
+
+\subsection{Tight welfare bounds}
+For an index pair \(e=ab\) let \(D_e=d(x_a,x_b)\), \(C_e=\sum_i\min(d(x_i,x_a),d(x_i,x_b))\), and \(W_0=\sum_eD_e\). To see that some optimal pair lies at reports, assign agents to nearest facilities in an optimum and replace each nonempty cluster's facility by a reported median. An empty cluster can use any remaining index. At unanimity every report is optimal. Consequently it suffices to prove, for every comparator pair \(f\),
+\begin{equation}
+ \sum_e D_e C_e\le \rho W_0 C_f. \label{eq:pairwelfare}
+\end{equation}
+To check this on all profiles, rotate one report to zero and use the \(2^{n-1}\) folded-order simplices from Section~\ref{sec:fixed}. The pairwise distances are affine there. Use the vertex distance vectors \(V_i\) as generators of a cone. Every profile distance vector has the form \(v=\sum_i z_i V_i\), \(z_i\ge0\), and the target inequality is homogeneous of degree two.
+
+Enumerate all \(2^{n-2}\) service assignments for each \(f\), fixing its two endpoints to themselves. The least assignment cost is \(C_f\), so proving the inequality for every assignment gives \eqref{eq:pairwelfare}. For the numerator use \(D_e=\sum_i z_i V_{i,e}\). Within the summand belonging to each \(i,e\), choose a service endpoint for each agent. This upper-bounds \(C_e\) by a linear form in \(v\), even if two summands use different assignments. Subtract this quadratic upper bound from the assigned right-hand side. Verify the symmetric matrix by entrywise nonnegativity or Lemma~\ref{lem:support}.
+
+When a test is inconclusive, split on a true nearest-endpoint comparison \(g(v)=d_{ha}-d_{hb}\). Given rays \(U,V\) with \(g(U)>0>g(V)\), the integral ray \(g(U)V-g(V)U\) lies where the two distances agree. Divide by its coordinate gcd and replace first one old ray, then the other. To see that the two cones cover the original cone, subtract a nonnegative multiple of the new ray from any conic combination until the coefficient of either \(U\) or \(V\) vanishes. The procedure thus gives a certificate even on degenerate faces. Determinants use arbitrary-precision integers. Table~\ref{tab:pairproof} gives the sizes of the completed checks. A second implementation lower-bounds the comparator by affine interpolation of its concave minimum on the rays. It proves the four- and five-agent bounds in 350 and 63,292 leaves, respectively.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcrrr}
+\toprule
+\(n\) & Target \(\rho\) & Nodes & Accepted leaves & Largest new ray entry\\
+\midrule
+4 & \(2\) & 360 & 276 & 2\\
+5 & \(9/4\) & 14,720 & 8,000 & 19\\
+6 & \(12/5\) & 139,590 & 73,635 & 26\\
+\bottomrule
+\end{tabular}
+\caption{Continuous Global Pair welfare verification, over all cells, comparator pairs and comparator assignments.}
+\label{tab:pairproof}
+\end{table}
+
+For the matching lower bound, use circumference four and reports \((0^s,\varepsilon,1)\), \(s=n-2\), \(0<\varepsilon<1/2\). The offline optimum is \(\varepsilon\). The three positive-weight location pairs have weights \(s\varepsilon,s,1-\varepsilon\) and respective costs \(1-\varepsilon,\varepsilon,s\varepsilon\). Dividing expected cost by \(\varepsilon\) gives
+\begin{equation}
+ \frac{s(3-2\varepsilon)}{s+1+(s-1)\varepsilon}
+ \ \longrightarrow\ \frac{3(n-2)}{n-1}\qquad(\varepsilon\downarrow0).
+ \label{eq:shortarc}
+\end{equation}
+This limit gives exactly the three certified upper endpoints, completing Theorem~\ref{thm:pair}. At the limiting profile the two facilities serve all occupied sites. The positive values of \(\varepsilon\) in \eqref{eq:shortarc} supply the lower bound.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Grid & \(n=4\)& \(n=5\)& \(n=6\)\\
+\midrule
+\(C_8\)& \(5/3\)& \(15/8\)& \(60/29\)\\
+\(C_{12}\)& \(16/9\)& \(2\)& \(32/15\)\\
+\(C_{16}\)& \(11/6\)& \(33/16\)& \(11/5\)\\
+\(C_{24}\)& \(17/9\)& \(17/8\)& \(34/15\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact worst-case total-cost ratios of Global Pair on finite cycles. The transcript gives a maximizing profile and the number of checked deviations for every entry.}
+\label{tab:pairgrid}
+\end{table}
+Table~\ref{tab:pairgrid} follows by enumeration with integer hop distances. Rotate the deviating agent's true site to zero and enumerate all multisets of other reports and all nonzero alternative reports. Welfare is checked on every dihedral profile orbit. For example, on \(C_8\) six agents attain \(60/29\) at \((0,0,0,1,5,5)\). On \(C_{24}\) they attain \(34/15\) at \((0,0,0,0,1,13)\). The two-facility unrestricted optimum could be smaller than the ratios of Global Pair.
+
+\section{Verification and open questions}
+The file \file{scripts/results.txt} gives the complete deterministic transcript. The entry point \file{scripts/verify_all.py} reconstructs the polynomial subdivisions and folded cells, and checks the deposited primal and dual data against the original incentive inequalities. It runs offline using Python, a C++17 compiler, and GMP. Integer determinants, rational comparisons, and isolating intervals make the checks independent of floating-point proposals. The Lean module separately proves the binomial weight identities and monotonicity, the weighted inequalities in the incentive argument, the four-agent quadratic upper bound, the numerical separations, and the short-arc lower limits. The full Bernstein trees, finite LP certificates, and two-facility cell enumerations are checked by the executable verifiers. The proofs above explain why these finite predicates imply statements for continuously varying locations.
+
+Three questions remain. The unrestricted continuous optimum is unknown for each fixed \(n\ge3\), even though the finite cycles in Table~\ref{tab:cycles} have exact answers. The exact worst-case ratios of the fifteen-slot and nine-slot mechanisms also remain unknown. Certifying \eqref{eq:bern} on a simplex of conditional category probabilities suffices for an upper bound, while tightness requires realizable profiles after averaging. Finally the incentive calculation for Global Pair grows as \(n4^n/2\). An argument valid for all \(n\) on the circle would extend the two-facility result beyond the verified populations.
+
+\paragraph{Acknowledgment.}
+Generative AI assisted with the manuscript, code, and Lean formalization. The mathematical claims are accompanied by the proofs above, the Lean~4 axiom transcript, and independently executable exact rational and integer checks. The author is responsible for the manuscript and the stated scope of verification.
+
+\appendix
+\section{Related objectives and short-arc reductions}\label{sec:extensions}
+We record how several existing bounds specialize to the geodesic circle. This also distinguishes the utilitarian and egalitarian objectives. In the latter, approximation compares the expectation of the \emph{realized maximum} nearest-facility distance with the minimum possible covering radius.
+
+For one facility and deterministic SP, a finite total-cost ratio implies unanimity and thus onto-ness. The circle dictatorship theorem of Schummer and Vohra \cite{sv} then gives exact ratio \(n-1\) for \(n\ge2\). Indeed, if \(a\) is the dictator and \(o\) an optimum, the triangle inequality bounds the total by \(\sum_{i\ne a}d(x_i,o)+(n-1)d(o,x_a)\le(n-1)\OPT\). Equality is attained when all other agents coincide away from \(a\). For one facility and maximum cost the randomized optimum is \(3/2\), and the deterministic optimum is \(2\), for \(n\ge2\) \cite{alon}. The two-agent lower examples transfer by using two nonempty colocated groups. Both radii depend only on the occupied sites, and changing copies sequentially preserves SP.
+
+For three agents and one facility, PCD has ratio \(5/4\) \cite{meir}. The quarter-QCD variant in the same work has a profitable deviation. At \((0,3,4)\) on circumference eight, moving the first report to 1 reduces its expected cost by \(84/29-95/33=17/957\). The truthful profile gives ratio \(137/116\) \cite[Appendix P]{rd26}. The three-agent interval in Table~\ref{tab:cont} uses verified bounds from the latter work.
+
+For two facilities and total cost, Proportional samples one uniform agent, then a second agent in proportion to its distance from the first. It is SP and has factor four on every metric. Lu et al. also give a deterministic circle mechanism with factor \(n-1\) \cite{lu}. Its mixture with Global Pair with weights \(2/3,1/3\) has the \(11/3\) welfare bound of Ma and Peng, whose welfare proof uses the triangle inequality \cite{mapeng}. Theorem~\ref{thm:pair} supplies the circle incentive argument for these mixtures at \(n=3,4,5,6\). For three agents the Inverse-Square mechanism of \cite{clwpair} covers all occupied sites if two reports coincide. With three distinct reports it omits agent \(i\) with probability proportional to the inverse square of its nearest-neighbor distance. Its general-metric upper bound \((1+\sqrt{3/2})/2\) is tight on the circle. In units small enough to fit within a semicircle, take the sites \(0,1,1+u\), \(0<u<1\). The ratio is \((u+2)/(u^2+2)\), attaining the stated value at \(u=\sqrt6-2\).
+
+The uniform lower bound \((1+\sqrt2)/2\) of Ma and Peng for two-facility total cost also transfers \cite[Section 4]{mapeng}. For \(2\le k<m\), put their four sites \(-m,0,1/2,1\) on a short arc by rescaling all distances equally. For \emph{any} two facility locations let \(d_z\) be the cost at site \(z\), in the original distance units. Two of any three sites share a nearest facility, giving
+\[
+ d_0+d_{1/2}+d_1\ge\tfrac12,\qquad d_{-m}+m d_0+m d_1\ge m .
+\]
+These two inequalities remain valid for facilities anywhere on the circle. The report pairs serving the comparison profiles also fit in the arc. Thus their single midpoint deviation between profiles with multiplicities \((0^m,(1/2)^k,1^m)\) and \((-m,0^m,(1/2)^{k-1},1^m)\) gives the same finite lower bound \(m(2m-k-1)/[k(k-1)+2m(m-k)]\). Choosing \(k/m\to2-\sqrt2\) gives the stated limit.
+
+\begin{proposition}
+For every fixed \(n\ge3\), the unrestricted randomized SP approximation ratio for two-facility maximum cost on the circle lies in \([3/2,2]\).
+\end{proposition}
+\begin{proof}
+For the upper endpoint, the even-facility circle version of Equal Cost is group strategyproof \cite[Section 5.1]{fotakis}. For linear distances its two covering intervals have common length twice the optimal radius, which bounds every realized maximum cost.
+
+For the lower endpoint, take circumference eight, one anchor at 4, and endpoints \(-\delta,\delta\) with \(0<\delta<1/10\). Suppose a mechanism has finite ratio \(\rho\). Call an outcome good if all sites are within distance one of a facility. The offline radius is \(\delta\), so Markov's inequality bounds the bad probability by \(\rho\delta\). On a good outcome the anchor and cluster use distinct facilities. Both cluster endpoints use the same facility, so their distances sum to at least \(2\delta\). Some endpoint \(x\) therefore incurs expected distance at least \(\delta(1-\rho\delta)\).
+
+Move its report outward by \(2\delta\), leaving its true location \(x\) at the midpoint of the new cluster. SP preserves the lower bound on its expected distance. The new optimal radius is \(2\delta\), with bad probability at most \(2\rho\delta\). On good outcomes the larger cluster cost is \(2\delta+d_x\), where \(d_x\) is distance from \(x\) to the nearer facility, since the local coordinates lie on a line segment and the anchor's facility is farther throughout the cluster. On every bad outcome the maximum is at least \(d_x-2\delta\) by the Lipschitz property of distance to a set. Hence
+\[
+ 2\rho\delta\ge 2\delta+\delta(1-\rho\delta)-4\delta(2\rho\delta).
+\]
+Let \(\delta\) decrease to zero. Replacing each of the three agents by a fixed positive number of copies allows every \(n\ge3\). Comparing successive single-copy moves preserves the incentive inequality, and duplicating sites preserves both radii.
+\end{proof}
+
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

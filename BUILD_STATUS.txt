@@ -1,0 +1,51 @@
+An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle
+Local verification on 2026-12-07
+
+Paper
+  Directory                         paper/
+  Commands                          pdflatex -halt-on-error main.tex
+                                    bibtex main
+                                    pdflatex -halt-on-error main.tex
+                                    pdflatex -halt-on-error main.tex
+  Exit codes in order               0, 0, 0, 0
+  PDF                               13 pages, 279478 bytes
+  Engine                            pdfTeX 1.40.25, BibTeX 0.99d (TeX Live 2023)
+  LaTeX errors                      0
+  LaTeX warnings                    0
+  BibTeX errors / warnings          0 / 0
+  Undefined references / citations  0 / 0
+  Overfull hboxes / vboxes          0 / 0
+  Underfull hboxes / vboxes         0 / 0
+  Missing characters                0
+  The release sequence used resolved cross-references. A second build from
+  just the TeX and BibTeX sources produced identical page text and zero final
+  diagnostics. PDF title, author, cs.GT subject and clickable ORCID checked.
+
+Lean
+  Command from repository root
+    PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/CircleFacilityLocation.lean
+  Toolchain                         Lean 4.33.1
+  mathlib commit                    0df444a360eaa60ab8c11dca51a86af692955474
+  Exit code / errors / warnings     0 / 0 / 0
+  Source occurrences of sorry       0
+  Axiom reports                     16
+  Axiom list in every report       [propext, Classical.choice, Quot.sound]
+  Complete output                   lean/verification.log
+
+Exact certificate replay
+  Command                           OPENBLAS_NUM_THREADS=1 python3 -B scripts/verify_all.py > .build/results.txt
+  Exit code                         0
+  Comparison                        diff -u scripts/results.txt .build/results.txt
+  Diff exit code / output bytes     0 / 0
+  Transcript                        70 lines, 4991 bytes
+  SHA-256                           f05d1eddb7eae9a1f523b0317660dc20a14305ea929ec54d8d0a993890ef6346
+  Environment                       Python 3.12.3, g++ 13.3.0, GMP 6.3.0 (64-bit Linux)
+  Checks                            Both Bernstein implementations, both degree-elevation checks,
+                                    fixed-rank algebraic bounds and witnesses, 12 matching LP
+                                    endpoints, the C122 dual, and Global Pair SP and welfare.
+
+Packaging
+  CFF                               Validated against the CFF 1.2.0 JSON schema
+  Zenodo                            Creator, ORCID, license and publication/preprint fields checked
+  Tracked payload including PDF     1562381 bytes (sum of all versioned file sizes)
+  Local checkout including .git    Less than 4 MiB after removal of temporary build products

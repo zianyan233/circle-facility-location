@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the paper or its certificates."
+type: software
+title: "An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+date-released: "2026-12-07"
+license:
+  - "MIT"
+  - "CC-BY-4.0"
+preferred-citation:
+  type: unpublished
+  title: "An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle"
+  authors:
+    - family-names: "Wang"
+      given-names: "Yuanhongde"
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026

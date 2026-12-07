@@ -1,0 +1,9 @@
+{
+  "title": "An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle",
+  "creators": [{"name": "Wang, Yuanhongde", "orcid": "0009-0002-0915-1481"}],
+  "description": "Preprint and reproducibility materials for a uniform 11/8 upper bound on expected total distance, exact finite-cycle optima, and two-facility certificates. The paper is licensed CC BY 4.0 and the verification software is licensed MIT.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "cc-by-4.0",
+  "keywords": ["algorithmic game theory", "strategyproof facility location", "geodesic circle", "exact certificates"]
+}

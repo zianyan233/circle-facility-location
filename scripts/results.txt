@@ -1,0 +1,70 @@
+
+One facility on the continuous circle, all populations
+iid sample=15 ranks=7,9 continuous upper=11/8 verified leaves=52 maximum depth=14 coefficients=20349
+iid 15 slots, symmetric ranks 7 and 9, all populations: upper=11/8, integer Bernstein leaves=52, maximum depth=14, coefficients per leaf=20349
+iid sample=9 ranks=5,5 continuous upper=6891/5000 verified leaves=151 maximum depth=21 coefficients=3003
+iid 9 slots, symmetric ranks 5 and 5, all populations: upper=6891/5000, integer Bernstein leaves=151, maximum depth=21, coefficients per leaf=3003
+iid PCD k=9  auxiliary L=90  compositions=57940519  certified uniform upper=887432267657/635627275767  attaining coefficient: 39 0 25 0 0 26
+iid PCD(9), L=90: 57940519 compositions verified; continuous upper 887432267657/635627275767 < 7/5
+
+Fixed populations on the continuous circle
+continuous n=4 rank weights=[0, 1, 1, 0] certified upper=5/4
+continuous n=5 rank weights=[0, 5, 8, 5, 0] certified upper=623/500
+continuous n=6 rank weights=[0, 0, 1, 1, 0, 0] certified upper=503/400
+continuous n=5 weights=[0, 5, 8, 5, 0]: tight ratio=(532-7*sqrt(781))/270; equality cell=1 support=(1, 2, 4)
+continuous n=6 weights=[0, 0, 1, 1, 0, 0]: tight ratio=(11-6*sqrt(2))/2; equality cell=1 support=(2, 5)
+continuous n=5 symmetric random-cut rank optimum: t in (0.443877961713406,0.443877961713409); exact ratio=(-27*t^3+133*t^2-185*t+63)/(64*t^2-128*t+48); polynomial coefficients ascending (-129, 1613, -9050, 23786, -27189, 9945)
+
+Unrestricted finite-cycle primal and dual certificates
+C8 n=4 lower=1 upper=1 exact_optimum=True RD_repair=0
+C8 n=5 lower=1 upper=1 exact_optimum=True RD_repair=0
+C8 n=6 lower=1 upper=1 exact_optimum=True RD_repair=0
+C12 n=4 lower=21/20 upper=21/20 exact_optimum=True RD_repair=0
+C12 n=5 lower=27/26 upper=27/26 exact_optimum=True RD_repair=0
+C12 n=6 lower=47/45 upper=47/45 exact_optimum=True RD_repair=0
+C16 n=4 lower=53/50 upper=53/50 exact_optimum=True RD_repair=0
+C16 n=5 lower=24553/23473 upper=24553/23473 exact_optimum=True RD_repair=0
+C16 n=6 lower=12211/11602 upper=12211/11602 exact_optimum=True RD_repair=0
+C24 n=4 lower=20621/19200 upper=20621/19200 exact_optimum=True RD_repair=0
+C24 n=5 lower=21277433/20185849 upper=21277433/20185849 exact_optimum=True RD_repair=0
+C24 n=6 lower=9725180985/9153198604 upper=9725180985/9153198604 exact_optimum=True RD_repair=0
+
+Fine-mesh dual certificates applying to the continuous circle
+C122, n=4, profiles=631, welfare=139, deviations=934, certified lower=21784962455/19999999792
+
+Two facilities on the continuous circle, Global Pair
+Global Pair n=3 continuous SP cells=96 positive leaves=96 depth=0 unresolved=0
+Global Pair n=4 continuous SP cells=512 positive leaves=512 depth=0 unresolved=0
+Global Pair n=5 continuous SP cells=2560 positive leaves=2560 depth=0 unresolved=0
+Global Pair n=6 continuous SP cells=12288 positive leaves=12288 depth=0 unresolved=0
+Global Pair continuous n=4 certified upper=2/1 nodes=360 leaves=276 max ray entry=2
+Global Pair continuous n=5 certified upper=9/4 nodes=14720 leaves=8000 max ray entry=19
+Global Pair continuous n=6 certified upper=12/5 nodes=139590 leaves=73635 max ray entry=26
+Global Pair continuous n=4 upper=2 verified leaves=350
+Global Pair continuous n=5 upper=9/4 verified leaves=63292
+
+Two facilities on finite cycles, Global Pair
+Global Pair C8 n=4: all 840 normalized deviations satisfy SP
+Global Pair C8 n=4: exact grid sum ratio 5/3, attained at (0, 0, 1, 5)
+Global Pair C12 n=4: all 4004 normalized deviations satisfy SP
+Global Pair C12 n=4: exact grid sum ratio 16/9, attained at (0, 0, 1, 7)
+Global Pair C16 n=4: all 12240 normalized deviations satisfy SP
+Global Pair C16 n=4: exact grid sum ratio 11/6, attained at (0, 0, 1, 9)
+Global Pair C24 n=4: all 59800 normalized deviations satisfy SP
+Global Pair C24 n=4: exact grid sum ratio 17/9, attained at (0, 0, 1, 13)
+Global Pair C8 n=5: all 2310 normalized deviations satisfy SP
+Global Pair C8 n=5: exact grid sum ratio 15/8, attained at (0, 0, 0, 1, 5)
+Global Pair C12 n=5: all 15015 normalized deviations satisfy SP
+Global Pair C12 n=5: exact grid sum ratio 2, attained at (0, 0, 0, 1, 7)
+Global Pair C16 n=5: all 58140 normalized deviations satisfy SP
+Global Pair C16 n=5: exact grid sum ratio 33/16, attained at (0, 0, 0, 1, 9)
+Global Pair C24 n=5: all 403650 normalized deviations satisfy SP
+Global Pair C24 n=5: exact grid sum ratio 17/8, attained at (0, 0, 0, 1, 13)
+Global Pair C8 n=6: all 5544 normalized deviations satisfy SP
+Global Pair C8 n=6: exact grid sum ratio 60/29, attained at (0, 0, 0, 1, 5, 5)
+Global Pair C12 n=6: all 48048 normalized deviations satisfy SP
+Global Pair C12 n=6: exact grid sum ratio 32/15, attained at (0, 0, 0, 0, 1, 7)
+Global Pair C16 n=6: all 232560 normalized deviations satisfy SP
+Global Pair C16 n=6: exact grid sum ratio 11/5, attained at (0, 0, 0, 0, 1, 9)
+Global Pair C24 n=6: all 2260440 normalized deviations satisfy SP
+Global Pair C24 n=6: exact grid sum ratio 34/15, attained at (0, 0, 0, 0, 1, 13)
