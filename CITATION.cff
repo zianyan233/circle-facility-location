@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint when using the paper or its certificates."
 type: software
 title: "An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle"
+doi: "10.5281/zenodo.24922314"
 authors:
   - family-names: "Wang"
     given-names: "Yuanhongde"
@@ -18,3 +19,5 @@ preferred-citation:
       given-names: "Yuanhongde"
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
+  doi: "10.5281/zenodo.24922314"
+  url: "https://doi.org/10.5281/zenodo.24922314"

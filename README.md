@@ -1,5 +1,7 @@
 # An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24922314.svg)](https://doi.org/10.5281/zenodo.24922314)
+
 Yuanhongde Wang · December 7, 2026 · Computer Science and Game Theory (cs.GT) · [ORCID](https://orcid.org/0009-0002-0915-1481)
 
 Draw fifteen agents independently with replacement. Start from a uniform point on the circle, scan clockwise, and choose the seventh or ninth sampled report with equal probability. For every population size, the rule is strategyproof in expectation and its expected total geodesic distance is at most **11/8 times optimal**. The upper bound improves the uniform 3/2 guarantee of Chan, Lin, and Wang. [Paper (PDF)](paper/main.pdf) · [TeX source](paper/main.tex) · [Prior 3/2 theorem](https://arxiv.org/abs/2609.12792v2)
@@ -71,4 +73,4 @@ The build status records the checked counts, tools, and size. The paper acknowle
 
 ## Citation and licenses
 
-Cite Yuanhongde Wang, *An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle* (2026). The code, certificates, and repository materials outside `paper/` use the MIT License. The paper, including its TeX, bibliography, and PDF, is © 2026 Yuanhongde Wang and licensed under Creative Commons Attribution 4.0 International. [Citation metadata](CITATION.cff) · [MIT License](LICENSE) · [Paper license](paper/LICENSE)
+Cite Yuanhongde Wang, *An 11/8-Approximation and Exact Certificates for Strategyproof Facility Location on a Circle* (2026), DOI: [`10.5281/zenodo.24922314`](https://doi.org/10.5281/zenodo.24922314). The code, certificates, and repository materials outside `paper/` use the MIT License. The paper, including its TeX, bibliography, and PDF, is © 2026 Yuanhongde Wang and licensed under Creative Commons Attribution 4.0 International. [Citation metadata](CITATION.cff) · [MIT License](LICENSE) · [Paper license](paper/LICENSE)
